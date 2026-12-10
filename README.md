@@ -1,0 +1,69 @@
+# 🐸 lily-pad
+
+A skill that works through a Markdown plan one phase at a time, each phase in a fresh context. Progress lives in the plan's checkboxes, not in the chat.
+
+> Early version: the scripts have been tested with stand-in programs, but no agent harness has passed the test plan yet.
+
+## Install
+
+Claude Code, as a plugin:
+
+```
+/plugin marketplace add thenickygee/lily-pad
+/plugin install lily-pad@lily-pad
+```
+
+Any harness that reads `SKILL.md` skills: copy `skills/lily-pad/` into its skills folder, such as `~/.claude/skills/` or `~/.agents/skills/` (Codex).
+
+## Write a plan
+
+```markdown
+# My plan
+
+## Phases
+
+- [ ] Phase 1: ...
+- [ ] Phase 2: ...
+```
+
+## Interactive mode
+
+Needs tmux. Start your agent inside a tmux pane and say:
+
+```
+use the lily-pad skill on /full/path/to/plan.md
+```
+
+After each phase the agent clears the chat and starts the next one. Don't type in that pane while it switches. It stops when the plan is done or the agent needs you.
+
+Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`.
+
+## Headless mode
+
+No tmux needed. From your project folder, run `loop.sh` from wherever you cloned or copied this repo's skill:
+
+```sh
+sh /path/to/skills/lily-pad/loop.sh /path/to/plan.md
+```
+
+It starts a new agent run for each phase, and stops when a run fails, ticks no box or asks for a review.
+
+`LILY_PAD_AGENT` sets the agent command. The default is `claude -p --permission-mode acceptEdits`.
+
+```sh
+LILY_PAD_AGENT='codex exec --sandbox workspace-write' sh /path/to/skills/lily-pad/loop.sh plan.md
+```
+
+## Permissions
+
+An unattended run can only do what your permission settings allow. If your phases run shell commands, allow them in `LILY_PAD_AGENT` or your harness settings. If the plan is outside the project folder, give the agent access to its folder (`--add-dir` in Claude Code).
+
+Phases chain without review, so check the diff as you go.
+
+## Try it
+
+`examples/test-plan.md` has three tiny phases that add lines to `examples/pond.md`.
+
+## License
+
+[MIT](LICENSE)

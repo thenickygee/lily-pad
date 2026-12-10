@@ -1,0 +1,7 @@
+{
+  "name": "lily-pad",
+  "version": "0.1.0",
+  "description": "Work through a Markdown plan one phase at a time, each phase in a fresh context.",
+  "author": { "name": "Nicky Gee" },
+  "license": "MIT"
+}

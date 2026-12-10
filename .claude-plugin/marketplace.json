@@ -1,0 +1,12 @@
+{
+  "name": "lily-pad",
+  "owner": { "name": "Nicky Gee" },
+  "description": "The lily-pad skill.",
+  "plugins": [
+    {
+      "name": "lily-pad",
+      "source": "./",
+      "description": "Work through a Markdown plan one phase at a time, each phase in a fresh context."
+    }
+  ]
+}
