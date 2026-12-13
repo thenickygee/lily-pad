@@ -40,6 +40,10 @@ claude plugin marketplace update lily-pad
 claude plugin update lily-pad@lily-pad
 ```
 
+![Claude Code showing 1 of 3 phases done above the status line](assets/claude-progress.png)
+
+![Claude Code showing all 3 phases done](assets/claude-done.png)
+
 ### Codex
 
 From your terminal:
@@ -83,6 +87,8 @@ If your `opencode.json` still uses the older v1 keys (such as `permission` or `p
 
 It registers a `lily_pad_hop` tool that opens a fresh session for the next phase, and shows the plan's progress above the prompt footer. Restart the background service (`opencode service restart`) after adding it, or reload from the TUI.
 
+![OpenCode showing all 3 phases done below the prompt](assets/opencode-status.png)
+
 ### Pi
 
 From your terminal:
@@ -100,6 +106,10 @@ Then say:
 ```
 
 The package holds the skill and an extension in `plugins/pi/`. The extension registers a `lily_pad_hop` tool that starts a new session for the next phase, with no tmux, and shows the plan's progress above the editor.
+
+![Pi showing 0 of 3 phases done above the editor](assets/pi-start.png)
+
+![Pi showing 1 of 3 phases done above the editor](assets/pi-progress.png)
 
 ### Other harnesses
 
