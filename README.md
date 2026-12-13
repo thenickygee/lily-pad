@@ -1,3 +1,5 @@
+![lily-pad](assets/banner.png)
+
 # 🐸 lily-pad
 
 A skill that works through a Markdown plan one phase at a time, each phase in a fresh context. Progress lives in the plan's checkboxes, not in the chat. Without a plan, it clears the chat and starts on a next-step prompt.
