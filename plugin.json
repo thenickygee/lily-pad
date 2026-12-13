@@ -9,7 +9,7 @@
   "license": "MIT",
   "extensions": {
     "com.openai": {
-      "hooks": []
+      "hooks": "./hooks/codex.json"
     }
   }
 }

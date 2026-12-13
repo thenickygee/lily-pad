@@ -3,5 +3,5 @@
   "version": "0.3.0",
   "description": "Work through a Markdown plan one phase at a time, each phase in a fresh context, or hop to a fresh chat with a next-step prompt.",
   "skills": "./skills/",
-  "hooks": []
+  "hooks": "./hooks/codex.json"
 }

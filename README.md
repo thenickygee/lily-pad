@@ -48,7 +48,11 @@ codex plugin marketplace upgrade lily-pad
 codex plugin add lily-pad@lily-pad
 ```
 
-The Codex plugin includes the skill but not the Claude Code progress row or `hop` mod. To have it clear the chat and carry on in the same view, start Codex inside tmux (see [Interactive mode](#interactive-mode)). Codex asks you to let `hop.sh` run outside its sandbox, which it needs to reach tmux. Without tmux, lily-pad starts the next phase as a separate Codex task if your Codex has the tool for that, which leaves your screen on the old chat. [Headless mode](#headless-mode) needs neither.
+The Codex plugin includes the skill and a hook-based progress indicator. Because Codex does not currently expose Claude Code's custom UI row API, the Codex indicator updates the terminal title instead of rendering above Codex's status line. It appears after you name a plan and looks like `🐸 🐸 🪷 2/3 · lily-pad`. Codex asks you to review and trust the plugin hook before it runs.
+
+After installing or updating the plugin, open `/hooks` in Codex and review and trust the lily-pad hook. The progress indicator remains inactive until the hook is trusted.
+
+To have lily-pad clear the chat and carry on in the same view, start Codex inside tmux (see [Interactive mode](#interactive-mode)). Codex asks you to let `hop.sh` run outside its sandbox, which it needs to reach tmux. Without tmux, lily-pad starts the next phase as a separate Codex task if your Codex has the tool for that, which leaves your screen on the old chat. [Headless mode](#headless-mode) needs neither.
 
 ### Other harnesses
 

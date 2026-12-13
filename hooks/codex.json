@@ -1,0 +1,9 @@
+{
+  "description": "Keep the lily-pad phase count in the terminal title.",
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "python3 ${PLUGIN_ROOT}/hooks/codex_progress.py", "statusMessage": "Updating lily-pad progress"}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 ${PLUGIN_ROOT}/hooks/codex_progress.py"}]}],
+    "PostToolUse": [{"matcher": "Bash|apply_patch|Edit|Write", "hooks": [{"type": "command", "command": "python3 ${PLUGIN_ROOT}/hooks/codex_progress.py", "async": true}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 ${PLUGIN_ROOT}/hooks/codex_progress.py", "async": true}]}]
+  }
+}
