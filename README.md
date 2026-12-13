@@ -64,6 +64,17 @@ Phases chain without review, so check the diff as you go.
 
 `examples/test-plan.md` has three tiny phases that add lines to `examples/pond.md`.
 
+## Contributing
+
+CI checks the shell scripts with [ShellCheck](https://www.shellcheck.net/) and [shfmt](https://github.com/mvdan/sh). You don't need either installed to contribute, but you can run the same checks before you push:
+
+```sh
+shellcheck skills/lily-pad/*.sh
+shfmt -d .
+```
+
+`shfmt -w .` applies the formatting.
+
 ## License
 
 [MIT](LICENSE)
