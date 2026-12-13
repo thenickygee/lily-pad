@@ -48,9 +48,14 @@ export const register: Register = on => {
 
     if (path) {
       const absolute = path.startsWith('/') ? path : `${await $.session.cwd()}/${path}`
-      await update($, planPath, () => absolute)
-      await refresh($)
-      carried = []
+      const found = await $.fs.read(absolute).then(parsePhases, () => [])
+
+      // A hop prompt can mention a .md file that isn't a plan.
+      if (found.length > 0) {
+        await update($, planPath, () => absolute)
+        await update($, phases, () => found)
+        carried = []
+      }
     }
 
     return next(e)

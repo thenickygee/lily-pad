@@ -1,13 +1,14 @@
 ---
 name: lily-pad
-description: Work through a Markdown plan one phase at a time, each phase in a fresh chat. Use when the user asks to use lily-pad on a plan file.
+description: Work through a Markdown plan one phase at a time, each phase in a fresh chat, or clear the chat and start on a next-step prompt. Use when the user asks to use lily-pad, with or without a plan file.
 ---
 
 # 🐸 lily-pad
 
-Do one phase of the plan the user named, record it, then move on to a fresh chat. The next chat knows only what is on disk.
+Move the work on to a fresh chat. The next chat knows only what is on disk and what is in its prompt.
 
-If no plan was named, ask for one and stop.
+- If the user named a plan file to work through, follow steps 1 to 3.
+- Otherwise, follow **Without a plan**.
 
 ## 1. Do one phase
 
@@ -37,15 +38,33 @@ LILY-PAD: NEEDS REVIEW
 Otherwise move on:
 
 - If the prompt says `(headless loop)`, end your reply. The loop starts the next run. Don't run `hop.sh`.
-- If not, run `hop.sh` from the folder that holds this `SKILL.md`, passing the next prompt through a quoted heredoc, with the plan's full path:
+- If not, hop with this prompt, with the plan's full path:
+
+```
+use the lily-pad skill on <full path to the plan>
+```
+
+## Without a plan
+
+Pick the prompt:
+
+- If the user gave one with the request, use it.
+- Otherwise use the ready-to-paste next-step prompt from your most recent reply, verbatim.
+- If there is neither, say so and stop. Don't make one up.
+
+Then hop with it.
+
+## Hop
+
+Run `hop.sh` from the folder that holds this `SKILL.md`, passing the prompt through a quoted heredoc:
 
 ```bash
 sh "<this skill's folder>/hop.sh" <<'LILY_PAD'
-use the lily-pad skill on <full path to the plan>
+<the prompt>
 LILY_PAD
 ```
 
-The script types into the terminal about 5 seconds later, so end your turn right away with this one line: `🐸 Hopping to the next phase. Don't type until the new prompt starts.`
+The script types into the terminal about 5 seconds later, so end your turn right away with this one line: `🐸 Hopping to a fresh chat. Don't type until the new prompt starts.`
 
 If the script fails, report the error and show the prompt so the user can paste it.
 

@@ -1,6 +1,6 @@
 # 🐸 lily-pad
 
-A skill that works through a Markdown plan one phase at a time, each phase in a fresh context. Progress lives in the plan's checkboxes, not in the chat.
+A skill that works through a Markdown plan one phase at a time, each phase in a fresh context. Progress lives in the plan's checkboxes, not in the chat. Without a plan, it clears the chat and starts on a next-step prompt.
 
 > Early version: the scripts have been tested with stand-in programs, but no agent harness has passed the test plan yet.
 
@@ -20,6 +20,12 @@ Or from inside Claude Code, running one command at a time:
 
 ```
 /plugin install lily-pad@lily-pad
+```
+
+To update the plugin, run this and then restart Claude Code:
+
+```
+claude plugin marketplace update lily-pad && claude plugin update lily-pad@lily-pad
 ```
 
 Any harness that reads `SKILL.md` skills: copy `skills/lily-pad/` into its skills folder, such as `~/.claude/skills/` or `~/.agents/skills/` (Codex).
@@ -56,6 +62,16 @@ use the lily-pad skill on /full/path/to/plan.md
 After each phase the agent clears the chat and starts the next one. Don't type in that pane while it switches. It stops when the plan is done or the agent needs you.
 
 Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`.
+
+## Without a plan
+
+Also needs tmux. Give lily-pad the prompt to start on in a fresh chat:
+
+```
+use the lily-pad skill: fix the failing tests
+```
+
+Or say `use the lily-pad skill` on its own to start on the next-step prompt from the agent's last reply. It hops once.
 
 ## Headless mode
 

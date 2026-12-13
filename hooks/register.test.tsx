@@ -46,3 +46,20 @@ test('the row stays while a hop clears the chat', async ($, on) => {
   expect((await ui.find({ type: 'Text' }))?.text).toBe('🐸 🪷 1/2')
   await ui.unmount()
 })
+
+test('a hop prompt that mentions another file keeps the plan row', async ($, on) => {
+  on('fs.read', (_, e) => ({ value: e.path === '/plan.md' ? PLAN : '# Notes' }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('ui.render', ($, e) => {
+    const { Box } = $.ui.resolve(e)
+
+    return <Box />
+  })
+
+  await $.prompt.submit({ text: 'use lily-pad on /plan.md', wait: false, origin: { kind: 'composer' } })
+  await $.prompt.submit({ text: 'use the lily-pad skill: fix the typo on /notes.md', wait: false, origin: { kind: 'composer' } })
+  const ui = await $.ui.mount(STATUS_LINE)
+
+  expect((await ui.find({ type: 'Text' }))?.text).toBe('🐸 🪷 1/2')
+  await ui.unmount()
+})

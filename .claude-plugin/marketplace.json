@@ -6,7 +6,7 @@
     {
       "name": "lily-pad",
       "source": "./",
-      "description": "Work through a Markdown plan one phase at a time, each phase in a fresh context."
+      "description": "Work through a Markdown plan one phase at a time, each phase in a fresh context, or hop to a fresh chat with a next-step prompt."
     }
   ]
 }
