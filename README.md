@@ -6,6 +6,12 @@ A skill that works through a Markdown plan one phase at a time, each phase in a 
 
 > Early version: the scripts have been tested with stand-in programs, but no agent harness has passed the test plan yet.
 
+
+
+https://github.com/user-attachments/assets/dd5e996a-1a22-4fe1-a1e0-0f68523ca966
+
+
+
 ## Install
 
 ### Claude Code
