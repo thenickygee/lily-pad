@@ -15,6 +15,16 @@ Claude Code, as a plugin:
 
 Any harness that reads `SKILL.md` skills: copy `skills/lily-pad/` into its skills folder, such as `~/.claude/skills/` or `~/.agents/skills/` (Codex).
 
+## Progress row
+
+The plugin install also adds a mod that shows the plan's progress above the status line: a 🪷 for each phase, which turns into a 🐸 once the phase is ticked.
+
+```
+🐸 🐸 🪷 2/3
+```
+
+It appears when your prompt names the skill and a `.md` plan. Copying the skill folder alone doesn't include it.
+
 ## Write a plan
 
 ```markdown

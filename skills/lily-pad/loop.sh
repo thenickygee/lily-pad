@@ -33,7 +33,7 @@ while [ "$(boxes ' ')" -gt 0 ]; do
   echo "🐸 lily-pad: run $run, $(boxes ' ') unticked" >&2
 
   {
-    LILY_PAD_LOOP=1 eval "$agent \"\$(printf 'use the lily-pad skill on %s' \"\$plan\")\"" </dev/null
+    eval "$agent \"\$(printf 'use the lily-pad skill on %s (headless loop)' \"\$plan\")\"" </dev/null
     echo $? >"$status"
   } | tee "$out"
 

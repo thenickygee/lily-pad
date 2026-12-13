@@ -36,7 +36,7 @@ LILY-PAD: NEEDS REVIEW
 
 Otherwise move on:
 
-- If the environment variable `LILY_PAD_LOOP` is set, end your reply. The loop starts the next run.
+- If the prompt says `(headless loop)`, end your reply. The loop starts the next run. Don't run `hop.sh`.
 - If not, run `hop.sh` from the folder that holds this `SKILL.md`, passing the next prompt through a quoted heredoc, with the plan's full path:
 
 ```bash
