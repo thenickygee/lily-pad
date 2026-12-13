@@ -58,6 +58,8 @@ Then hop with it.
 
 If you have the `mcp__lily-pad__hop` tool, call it with the prompt, then end your turn with this one line: `🐸 Hopping to a fresh chat.` Don't run `hop.sh`.
 
+If you are running in Codex and have the `mcp__codex_tui__create_thread` tool, call it with the prompt as a new Codex task, then end your turn with this one line: `🐸 Hopping to a fresh Codex task.` Don't run `hop.sh`. The new task inherits the current working directory. This is Codex's native equivalent of a fresh chat; do not use it when the prompt says `(headless loop)`.
+
 Without that tool, run `hop.sh` from the folder that holds this `SKILL.md`, passing the prompt through a quoted heredoc:
 
 ```bash

@@ -48,7 +48,7 @@ codex plugin marketplace upgrade lily-pad
 codex plugin add lily-pad@lily-pad
 ```
 
-The Codex plugin includes the skill only, not the progress row or the `hop` tool. To move between chats on its own, start Codex inside tmux (see [Interactive mode](#interactive-mode)), or use [headless mode](#headless-mode).
+The Codex plugin includes the skill but not the Claude Code progress row or `hop` mod. In Codex installations with the native task tool, lily-pad starts the next phase as a separate Codex task without tmux. Older installations can start Codex inside tmux (see [Interactive mode](#interactive-mode)), or use [headless mode](#headless-mode).
 
 ### Other harnesses
 
@@ -87,7 +87,7 @@ After each phase the agent clears the chat and starts the next one. It stops whe
 
 The Claude Code plugin's mod adds a `hop` tool that runs `/clear` and sends the next prompt itself. In the new chat the prompt is marked as coming from the lily-pad plugin. In `default` and `acceptEdits` mode you may be asked to approve the tool; allow `mcp__lily-pad__hop` to stop that. Auto mode ran it without asking.
 
-Everywhere else, including Codex, the skill runs `hop.sh`. Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`.
+Everywhere else, the skill runs `hop.sh`. Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`.
 
 ## Without a plan
 
