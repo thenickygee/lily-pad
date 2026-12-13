@@ -6,10 +6,19 @@ A skill that works through a Markdown plan one phase at a time, each phase in a 
 
 ## Install
 
-Claude Code, as a plugin:
+Claude Code, as a plugin, from your terminal:
+
+```
+claude plugin marketplace add thenickygee/lily-pad && claude plugin install lily-pad@lily-pad
+```
+
+Or from inside Claude Code, running one command at a time:
 
 ```
 /plugin marketplace add thenickygee/lily-pad
+```
+
+```
 /plugin install lily-pad@lily-pad
 ```
 
