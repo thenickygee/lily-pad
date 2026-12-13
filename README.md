@@ -55,19 +55,21 @@ It appears when your prompt names the skill and a `.md` plan. Copying the skill 
 
 ## Interactive mode
 
-Needs tmux. Start your agent inside a tmux pane and say:
+With the Claude Code plugin, this works in any terminal. Other installs need tmux, so start your agent inside a tmux pane. Then say:
 
 ```
 use the lily-pad skill on /full/path/to/plan.md
 ```
 
-After each phase the agent clears the chat and starts the next one. Don't type in that pane while it switches. It stops when the plan is done or the agent needs you.
+After each phase the agent clears the chat and starts the next one. It stops when the plan is done or the agent needs you. With tmux, don't type in that pane while it switches.
 
-Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`.
+The Claude Code plugin's mod adds a `hop` tool that runs `/clear` and sends the next prompt itself. In the new chat the prompt is marked as coming from the lily-pad plugin. In `default` and `acceptEdits` mode you may be asked to approve the tool; allow `mcp__lily-pad__hop` to stop that. Auto mode ran it without asking.
+
+Everywhere else, including Codex, the skill runs `hop.sh`. Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`.
 
 ## Without a plan
 
-Also needs tmux. Give lily-pad the prompt to start on in a fresh chat:
+Like interactive mode, this needs tmux unless you use the Claude Code plugin. Give lily-pad the prompt to start on in a fresh chat:
 
 ```
 use the lily-pad skill: fix the failing tests

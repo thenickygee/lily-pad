@@ -7,6 +7,8 @@ const phases = atom({ plugin: 'lily-pad', key: 'phases' } as const, [])
 // Matches "use the lily-pad skill on <plan.md>" and "/lily-pad:lily-pad <plan.md>".
 const MENTION = /lily-pad(?:[^\n]*?\son)?\s+["'`@]*([^\n"'`]+?\.md)\b/i
 
+const HOP_TOOL = 'mcp__lily-pad__hop'
+
 // Same counting as loop.sh: boxes inside fenced code blocks are examples.
 const parsePhases = (markdown: string) => {
   const ticked: boolean[] = []
@@ -39,26 +41,76 @@ const refresh = async ($: EngineInterface) => {
   await update($, phases, () => next)
 }
 
+// /clear resets $.state but not this variable, so it bridges a hop.
+let carried: boolean[] = []
+
+const track = async ($: EngineInterface, text: string) => {
+  const path = MENTION.exec(text)?.[1]
+
+  if (path) {
+    const absolute = path.startsWith('/') ? path : `${await $.session.cwd()}/${path}`
+    const found = await $.fs.read(absolute).then(parsePhases, () => [])
+
+    // A hop prompt can mention a .md file that isn't a plan.
+    if (found.length > 0) {
+      await update($, planPath, () => absolute)
+      await update($, phases, () => found)
+      carried = []
+    }
+  }
+}
+
+const hop = async ($: EngineInterface, prompt: string) => {
+  try {
+    await $.command.run({ command: 'clear' })
+    // The engine skips this mod's prompt.submit hook on the mod's own prompt.
+    await track($, prompt)
+    await $.prompt.submit({ text: prompt })
+  } catch (error) {
+    await $.prompt.fill({ text: prompt })
+    await $.ui.toast(`lily-pad couldn't hop: ${error}. Run /clear, then send the prompt.`)
+  }
+}
+
 export const register: Register = on => {
-  // /clear resets $.state but not this variable, so it bridges a hop.
-  let carried: boolean[] = []
+  let pending: string | null = null
 
-  on('prompt.submit', async ($, e, next) => {
-    const path = MENTION.exec(e.text)?.[1]
-
-    if (path) {
-      const absolute = path.startsWith('/') ? path : `${await $.session.cwd()}/${path}`
-      const found = await $.fs.read(absolute).then(parsePhases, () => [])
-
-      // A hop prompt can mention a .md file that isn't a plan.
-      if (found.length > 0) {
-        await update($, planPath, () => absolute)
-        await update($, phases, () => found)
-        carried = []
-      }
+  on('session.start', async ($, e, next) => {
+    if (e.isInteractive) {
+      await $.tool.register({
+        name: 'hop',
+        description:
+          'Clears this chat and starts a fresh one on the prompt, after your reply ends. Use it only when the lily-pad skill says to hop.',
+        inputSchema: {
+          type: 'object',
+          properties: { prompt: { type: 'string', description: 'The prompt the fresh chat starts on.' } },
+          required: ['prompt'],
+        },
+        isDeferred: false,
+      })
     }
 
     return next(e)
+  })
+
+  on('prompt.submit', async ($, e, next) => {
+    await track($, e.text)
+
+    return next(e)
+  })
+
+  on('tool.run', { tool: HOP_TOOL }, async ($, e) => {
+    const prompt = typeof e.prompt === 'string' ? e.prompt.trim() : ''
+
+    if (e.agentId || !prompt) {
+      return { deny: e.agentId ? 'Only the main chat can hop.' : 'The prompt is empty.' }
+    }
+
+    pending = prompt
+    await refresh($)
+    carried = await read($, phases)
+
+    return { result: 'The chat clears once your reply ends. End your reply now.' }
   })
 
   on('tool.call', async ($, e, next) => {
@@ -74,8 +126,19 @@ export const register: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     await refresh($)
+    const result = await next(e)
 
-    return next(e)
+    if (pending !== null && !e.agentId) {
+      const prompt = pending
+      pending = null
+
+      // $.command.run rejects inside a hook the turn waits on, so it runs from a timer.
+      if (!e.isAborted) {
+        await $.clock.after(0, () => hop($, prompt))
+      }
+    }
+
+    return result
   })
 
   on('ui.render', { component: 'StatusLine' }, async ($, e, next) => {

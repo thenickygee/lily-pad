@@ -56,7 +56,9 @@ Then hop with it.
 
 ## Hop
 
-Run `hop.sh` from the folder that holds this `SKILL.md`, passing the prompt through a quoted heredoc:
+If you have the `mcp__lily-pad__hop` tool, call it with the prompt, then end your turn with this one line: `🐸 Hopping to a fresh chat.` Don't run `hop.sh`.
+
+Without that tool, run `hop.sh` from the folder that holds this `SKILL.md`, passing the prompt through a quoted heredoc:
 
 ```bash
 sh "<this skill's folder>/hop.sh" <<'LILY_PAD'

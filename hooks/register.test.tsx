@@ -1,4 +1,5 @@
-import { expect, test } from 'claude-code/testing'
+import type { On } from 'claude-code'
+import { expect, mock, test } from 'claude-code/testing'
 
 const STATUS_LINE = {
   plugin: 'lily-pad',
@@ -62,4 +63,78 @@ test('a hop prompt that mentions another file keeps the plan row', async ($, on)
 
   expect((await ui.find({ type: 'Text' }))?.text).toBe('🐸 🪷 1/2')
   await ui.unmount()
+})
+
+const HOP = { tool: 'mcp__lily-pad__hop', tool_use_id: 'hop', prompt: 'use the lily-pad skill on /plan.md' } as const
+
+const TURN_END = {
+  answer: '',
+  durationMs: 1,
+  isAborted: false,
+  turnId: 'turn',
+  reason: 'answer',
+} as const
+
+const hopKit = (on: On) => {
+  const calls: string[] = []
+  const clock = mock.clock(on)
+  on('fs.read', () => ({ value: PLAN }))
+  on('turn.complete', () => ({ text: '' }))
+  on('command.run', (_, e) => {
+    calls.push(`/${e.command}`)
+
+    return {}
+  })
+  on('prompt.submit', (_, e) => {
+    calls.push(e.text)
+
+    return { text: e.text }
+  })
+
+  return { calls, clock }
+}
+
+test('a hop clears the chat and submits the prompt after the turn ends', async ($, on) => {
+  const { calls, clock } = hopKit(on)
+
+  await $.tool.run(HOP)
+  expect(calls).toEqual([])
+
+  await $.turn.complete(TURN_END)
+  await clock.advance(0)
+
+  expect(calls).toEqual(['/clear', HOP.prompt])
+})
+
+test('a turn with no hop leaves the chat alone', async ($, on) => {
+  const { calls, clock } = hopKit(on)
+
+  await $.turn.complete(TURN_END)
+  await clock.advance(0)
+
+  expect(calls).toEqual([])
+})
+
+test('an interrupted turn drops the hop', async ($, on) => {
+  const { calls, clock } = hopKit(on)
+
+  await $.tool.run(HOP)
+  await $.turn.complete({ ...TURN_END, isAborted: true, reason: 'aborted' })
+  await $.turn.complete(TURN_END)
+  await clock.advance(0)
+
+  expect(calls).toEqual([])
+})
+
+test('a subagent finishing does not trigger the hop', async ($, on) => {
+  const { calls, clock } = hopKit(on)
+
+  await $.tool.run(HOP)
+  await $.turn.complete({ ...TURN_END, agentId: 'agent' })
+  await clock.advance(0)
+  expect(calls).toEqual([])
+
+  await $.turn.complete(TURN_END)
+  await clock.advance(0)
+  expect(calls).toEqual(['/clear', HOP.prompt])
 })
