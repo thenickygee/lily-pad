@@ -56,7 +56,7 @@ Then hop with it.
 
 ## Hop
 
-If you have a hop tool for this harness — Claude Code's `mcp__lily-pad__hop`, or OpenCode's `lily_pad_hop` — call it with the prompt, then end your turn with this one line: `🐸 Hopping to a fresh chat.` Don't run `hop.sh`.
+If you have a hop tool for this harness — Claude Code's `mcp__lily-pad__hop`, or `lily_pad_hop` in OpenCode and Pi — call it with the prompt, then end your turn with this one line: `🐸 Hopping to a fresh chat.` Don't run `hop.sh`.
 
 Without that tool, run `hop.sh` from the folder that holds this `SKILL.md`, passing the prompt through a quoted heredoc:
 
@@ -89,5 +89,9 @@ LILY_PAD_CLEAR=/new sh "<this skill's folder>/hop.sh" <<'LILY_PAD'
 <the prompt>
 LILY_PAD
 ```
+
+### In Pi
+
+With the lily-pad Pi extension, hop with the `lily_pad_hop` tool as above. Without it, run `hop.sh` inside tmux with `LILY_PAD_CLEAR=/new`.
 
 If your harness clears the chat with a command other than `/clear`, set `LILY_PAD_CLEAR` to it when running the script.

@@ -77,6 +77,24 @@ If your `opencode.json` still uses the older v1 keys (such as `permission` or `p
 
 It registers a `lily_pad_hop` tool that opens a fresh session for the next phase, and shows the plan's progress above the prompt footer. Restart the background service (`opencode service restart`) after adding it, or reload from the TUI.
 
+### Pi
+
+From your terminal:
+
+```sh
+pi install git:github.com/thenickygee/lily-pad
+```
+
+To update, run `pi update --extensions`.
+
+Then say:
+
+```
+/skill:lily-pad /full/path/to/plan.md
+```
+
+The package holds the skill and an extension in `plugins/pi/`. The extension registers a `lily_pad_hop` tool that starts a new session for the next phase, with no tmux, and shows the plan's progress above the editor.
+
 ### Other harnesses
 
 Any harness that reads `SKILL.md` skills can use lily-pad. Copy `skills/lily-pad/` into its skills folder, such as `~/.agents/skills/`.
@@ -89,7 +107,7 @@ The Claude Code plugin also adds a mod that shows the plan's progress above the 
 🐸 🐸 🪷 2/3
 ```
 
-It appears when your prompt names the skill and a `.md` plan. Copying the skill folder alone doesn't include it. The OpenCode plugin draws the same row above the prompt footer.
+It appears when your prompt names the skill and a `.md` plan. Copying the skill folder alone doesn't include it. The OpenCode plugin draws the same row above the prompt footer, and the Pi extension draws it above the editor.
 
 ## Write a plan
 
@@ -104,7 +122,7 @@ It appears when your prompt names the skill and a `.md` plan. Copying the skill 
 
 ## Interactive mode
 
-With the Claude Code plugin, this works in any terminal. Other installs need tmux, so start your agent inside a tmux pane. Then say:
+With the Claude Code plugin, the OpenCode plugin or the Pi package, this works in any terminal. Other installs need tmux, so start your agent inside a tmux pane. Then say:
 
 ```
 use the lily-pad skill on /full/path/to/plan.md
@@ -114,11 +132,11 @@ After each phase the agent clears the chat and starts the next one. It stops whe
 
 The Claude Code plugin's mod adds a `hop` tool that runs `/clear` and sends the next prompt itself. In the new chat the prompt is marked as coming from the lily-pad plugin. In `default` and `acceptEdits` mode you may be asked to approve the tool; allow `mcp__lily-pad__hop` to stop that. Auto mode ran it without asking.
 
-Everywhere else, the skill runs `hop.sh`. Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`. OpenCode's plugin needs no tmux; without it, OpenCode starts a fresh chat with `/new`, so set `LILY_PAD_CLEAR=/new`.
+Everywhere else, the skill runs `hop.sh`. Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`. OpenCode's plugin needs no tmux; without it, OpenCode starts a fresh chat with `/new`, so set `LILY_PAD_CLEAR=/new`. The same goes for Pi without its extension.
 
 ## Without a plan
 
-Like interactive mode, this needs tmux unless you use the Claude Code plugin. Give lily-pad the prompt to start on in a fresh chat:
+Like interactive mode, this needs tmux unless you use one of those plugins. Give lily-pad the prompt to start on in a fresh chat:
 
 ```
 use the lily-pad skill: fix the failing tests
@@ -148,6 +166,12 @@ For OpenCode:
 LILY_PAD_AGENT='opencode run --auto' sh /path/to/skills/lily-pad/loop.sh plan.md
 ```
 
+For Pi:
+
+```sh
+LILY_PAD_AGENT='pi -p' sh /path/to/skills/lily-pad/loop.sh plan.md
+```
+
 ## Permissions
 
 An unattended run can only do what your permission settings allow. If your phases run shell commands, allow them in `LILY_PAD_AGENT` or your harness settings. If the plan is outside the project folder, give the agent access to its folder (`--add-dir` in Claude Code).
@@ -160,12 +184,13 @@ Phases chain without review, so check the diff as you go.
 
 ## Contributing
 
-CI checks the shell scripts with [ShellCheck](https://www.shellcheck.net/) and [shfmt](https://github.com/mvdan/sh), and type-checks the OpenCode plugin. You don't need either installed to contribute, but you can run the same checks before you push:
+CI checks the shell scripts with [ShellCheck](https://www.shellcheck.net/) and [shfmt](https://github.com/mvdan/sh), and type-checks the OpenCode plugin and the Pi extension. You don't need either installed to contribute, but you can run the same checks before you push:
 
 ```sh
 shellcheck skills/lily-pad/*.sh scripts/bump
 shfmt -d .
 (cd plugins/opencode && npm install && npm run typecheck)
+(cd plugins/pi && npm install && npm run typecheck)
 ```
 
 `shfmt -w .` applies the formatting.

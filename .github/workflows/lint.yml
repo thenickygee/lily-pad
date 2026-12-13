@@ -29,6 +29,19 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
 
+  pi-extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/pi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+
   claude-code-plugin:
     runs-on: ubuntu-latest
     env:
@@ -55,7 +68,7 @@ jobs:
       - run: python3 -m unittest discover -s tests
 
   release:
-    needs: [shell, opencode-plugin, claude-code-plugin, python]
+    needs: [shell, opencode-plugin, pi-extension, claude-code-plugin, python]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
@@ -70,7 +83,7 @@ jobs:
       - name: Release the version in plugin.json
         run: |
           version=$(jq -r .version plugin.json)
-          for file in .claude-plugin/plugin.json .codex-plugin/plugin.json plugins/opencode/package.json; do
+          for file in .claude-plugin/plugin.json .codex-plugin/plugin.json plugins/opencode/package.json package.json plugins/pi/package.json; do
             if [ "$(jq -r .version "$file")" != "$version" ]; then
               echo "::error file=$file::version differs from plugin.json ($version)"
               exit 1

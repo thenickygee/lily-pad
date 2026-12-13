@@ -1,0 +1,13 @@
+{
+  "name": "lily-pad",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Work through a Markdown plan one phase at a time, each phase in a fresh chat.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./plugins/pi/index.ts"],
+    "skills": ["./skills"]
+  }
+}

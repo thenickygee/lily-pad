@@ -33,3 +33,6 @@ set_version .claude-plugin/plugin.json 1
 set_version .codex-plugin/plugin.json 1
 set_version plugins/opencode/package.json 1
 set_version plugins/opencode/package-lock.json 2
+set_version package.json 1
+set_version plugins/pi/package.json 1
+set_version plugins/pi/package-lock.json 2

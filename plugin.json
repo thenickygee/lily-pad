@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "lily-pad",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Work through a Markdown plan one phase at a time, each phase in a fresh context, or hop to a fresh chat with a next-step prompt.",
   "author": {
     "name": "Nicky Gee"
