@@ -58,8 +58,6 @@ Then hop with it.
 
 If you have the `mcp__lily-pad__hop` tool, call it with the prompt, then end your turn with this one line: `🐸 Hopping to a fresh chat.` Don't run `hop.sh`.
 
-If you are running in Codex and have the `mcp__codex_tui__create_thread` tool, call it with the prompt as a new Codex task, then end your turn with this one line: `🐸 Hopping to a fresh Codex task.` Don't run `hop.sh`. The new task inherits the current working directory. This is Codex's native equivalent of a fresh chat; do not use it when the prompt says `(headless loop)`.
-
 Without that tool, run `hop.sh` from the folder that holds this `SKILL.md`, passing the prompt through a quoted heredoc:
 
 ```bash
@@ -71,5 +69,13 @@ LILY_PAD
 The script types into the terminal about 5 seconds later, so end your turn right away with this one line: `🐸 Hopping to a fresh chat. Don't type until the new prompt starts.`
 
 If the script fails, report the error and show the prompt so the user can paste it.
+
+### In Codex
+
+The sandbox blocks tmux, so run `hop.sh` outside it from the first try: request escalated permissions, with the reason `Let lily-pad type the next prompt into this tmux pane`.
+
+The script prints `marker: <id>` and types only into the pane that shows that id. End your turn with this one line instead, with the id filled in: `🐸 Hopping to a fresh chat (<id>). Don't type until the new prompt starts.`
+
+If it says it cannot reach a tmux pane running Codex, and you have the `mcp__codex_tui__create_thread` tool, call that with the prompt and end your turn with: `🐸 Started a fresh Codex task. Open it from ← for agents.`
 
 If your harness clears the chat with a command other than `/clear`, set `LILY_PAD_CLEAR` to it when running the script.
