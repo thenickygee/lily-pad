@@ -6,10 +6,13 @@ A skill that works through a Markdown plan one phase at a time, each phase in a 
 
 ## Install
 
-Claude Code, as a plugin, from your terminal:
+### Claude Code
 
-```
-claude plugin marketplace add thenickygee/lily-pad && claude plugin install lily-pad@lily-pad
+From your terminal:
+
+```sh
+claude plugin marketplace add thenickygee/lily-pad
+claude plugin install lily-pad@lily-pad
 ```
 
 Or from inside Claude Code, running one command at a time:
@@ -22,19 +25,38 @@ Or from inside Claude Code, running one command at a time:
 /plugin install lily-pad@lily-pad
 ```
 
-To update the plugin, run this and then restart Claude Code:
+To update, run this and then restart Claude Code:
 
+```sh
+claude plugin marketplace update lily-pad
+claude plugin update lily-pad@lily-pad
 ```
-claude plugin marketplace update lily-pad && claude plugin update lily-pad@lily-pad
+
+### Codex
+
+From your terminal:
+
+```sh
+codex plugin marketplace add thenickygee/lily-pad
+codex plugin add lily-pad@lily-pad
 ```
 
-Codex plugin packaging is included in this repository. Install the repository as a local plugin, or use the `.codex-plugin/plugin.json` manifest when registering it with a hosted/self-hosted agent environment. The packaged skill is discovered from `./skills/`.
+To update, run this and then restart Codex:
 
-Any harness that reads `SKILL.md` skills can also use the skill directly: copy `skills/lily-pad/` into its skills folder, such as `~/.claude/skills/` or `~/.agents/skills/` (Codex).
+```sh
+codex plugin marketplace upgrade lily-pad
+codex plugin add lily-pad@lily-pad
+```
+
+The Codex plugin includes the skill only, not the progress row or the `hop` tool. To move between chats on its own, start Codex inside tmux (see [Interactive mode](#interactive-mode)), or use [headless mode](#headless-mode).
+
+### Other harnesses
+
+Any harness that reads `SKILL.md` skills can use lily-pad. Copy `skills/lily-pad/` into its skills folder, such as `~/.agents/skills/`.
 
 ## Progress row
 
-The plugin install also adds a mod that shows the plan's progress above the status line: a 🪷 for each phase, which turns into a 🐸 once the phase is ticked.
+The Claude Code plugin also adds a mod that shows the plan's progress above the status line: a 🪷 for each phase, which turns into a 🐸 once the phase is ticked.
 
 ```
 🐸 🐸 🪷 2/3
