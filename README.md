@@ -73,6 +73,8 @@ The plugin in `plugins/opencode/` adds the native hop and the progress row, with
 }
 ```
 
+If your `opencode.json` still uses the older v1 keys (such as `permission` or `provider`), add the path to your existing `plugin` array instead.
+
 It registers a `lily_pad_hop` tool that opens a fresh session for the next phase, and shows the plan's progress above the prompt footer. Restart the background service (`opencode service restart`) after adding it, or reload from the TUI.
 
 ### Other harnesses
@@ -173,3 +175,5 @@ To release, run `scripts/bump <version>`, commit, and push to `main`. CI creates
 ## License
 
 [MIT](LICENSE)
+
+phase 1- done
