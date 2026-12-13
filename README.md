@@ -54,6 +54,25 @@ After installing or updating the plugin, open `/hooks` in Codex and review and t
 
 To have lily-pad clear the chat and carry on in the same view, start Codex inside tmux (see [Interactive mode](#interactive-mode)). Codex asks you to let `hop.sh` run outside its sandbox, which it needs to reach tmux. Without tmux, lily-pad starts the next phase as a separate Codex task if your Codex has the tool for that, which leaves your screen on the old chat. [Headless mode](#headless-mode) needs neither.
 
+### OpenCode
+
+Copy or link `skills/lily-pad/` into an OpenCode skill folder — `~/.config/opencode/skills/`, a project's `.opencode/skills/`, or a compatibility folder such as `~/.claude/skills/` — then say:
+
+```
+use the lily-pad skill on /full/path/to/plan.md
+```
+
+The plugin in `plugins/opencode/` adds the native hop and the progress row, with no tmux. Point OpenCode at the folder in `opencode.json`:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["/path/to/lily-pad/plugins/opencode"]
+}
+```
+
+It registers a `lily_pad_hop` tool that opens a fresh session for the next phase, and shows the plan's progress above the prompt footer. Restart the background service (`opencode service restart`) after adding it, or reload from the TUI.
+
 ### Other harnesses
 
 Any harness that reads `SKILL.md` skills can use lily-pad. Copy `skills/lily-pad/` into its skills folder, such as `~/.agents/skills/`.
@@ -66,7 +85,7 @@ The Claude Code plugin also adds a mod that shows the plan's progress above the 
 🐸 🐸 🪷 2/3
 ```
 
-It appears when your prompt names the skill and a `.md` plan. Copying the skill folder alone doesn't include it.
+It appears when your prompt names the skill and a `.md` plan. Copying the skill folder alone doesn't include it. The OpenCode plugin draws the same row above the prompt footer.
 
 ## Write a plan
 
@@ -91,7 +110,7 @@ After each phase the agent clears the chat and starts the next one. It stops whe
 
 The Claude Code plugin's mod adds a `hop` tool that runs `/clear` and sends the next prompt itself. In the new chat the prompt is marked as coming from the lily-pad plugin. In `default` and `acceptEdits` mode you may be asked to approve the tool; allow `mcp__lily-pad__hop` to stop that. Auto mode ran it without asking.
 
-Everywhere else, the skill runs `hop.sh`. Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`.
+Everywhere else, the skill runs `hop.sh`. Set `LILY_PAD_CLEAR` if your harness doesn't clear the chat with `/clear`. OpenCode's plugin needs no tmux; without it, OpenCode starts a fresh chat with `/new`, so set `LILY_PAD_CLEAR=/new`.
 
 ## Without a plan
 
@@ -119,6 +138,12 @@ It starts a new agent run for each phase, and stops when a run fails, ticks no b
 LILY_PAD_AGENT='codex exec --sandbox workspace-write' sh /path/to/skills/lily-pad/loop.sh plan.md
 ```
 
+For OpenCode:
+
+```sh
+LILY_PAD_AGENT='opencode run --auto' sh /path/to/skills/lily-pad/loop.sh plan.md
+```
+
 ## Permissions
 
 An unattended run can only do what your permission settings allow. If your phases run shell commands, allow them in `LILY_PAD_AGENT` or your harness settings. If the plan is outside the project folder, give the agent access to its folder (`--add-dir` in Claude Code).
@@ -131,11 +156,12 @@ Phases chain without review, so check the diff as you go.
 
 ## Contributing
 
-CI checks the shell scripts with [ShellCheck](https://www.shellcheck.net/) and [shfmt](https://github.com/mvdan/sh). You don't need either installed to contribute, but you can run the same checks before you push:
+CI checks the shell scripts with [ShellCheck](https://www.shellcheck.net/) and [shfmt](https://github.com/mvdan/sh), and type-checks the OpenCode plugin. You don't need either installed to contribute, but you can run the same checks before you push:
 
 ```sh
 shellcheck skills/lily-pad/*.sh
 shfmt -d .
+(cd plugins/opencode && npm install && npm run typecheck)
 ```
 
 `shfmt -w .` applies the formatting.

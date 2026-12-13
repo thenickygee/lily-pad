@@ -56,7 +56,7 @@ Then hop with it.
 
 ## Hop
 
-If you have the `mcp__lily-pad__hop` tool, call it with the prompt, then end your turn with this one line: `🐸 Hopping to a fresh chat.` Don't run `hop.sh`.
+If you have a hop tool for this harness — Claude Code's `mcp__lily-pad__hop`, or OpenCode's `lily_pad_hop` — call it with the prompt, then end your turn with this one line: `🐸 Hopping to a fresh chat.` Don't run `hop.sh`.
 
 Without that tool, run `hop.sh` from the folder that holds this `SKILL.md`, passing the prompt through a quoted heredoc:
 
@@ -77,5 +77,17 @@ The sandbox blocks tmux, so run `hop.sh` outside it from the first try: request 
 The script prints `marker: <id>` and types only into the pane that shows that id. End your turn with this one line instead, with the id filled in: `🐸 Hopping to a fresh chat (<id>). Don't type until the new prompt starts.`
 
 If it says it cannot reach a tmux pane running Codex, and you have the `mcp__codex_tui__create_thread` tool, call that with the prompt and end your turn with: `🐸 Started a fresh Codex task. Open it from ← for agents.`
+
+### In OpenCode
+
+With the lily-pad OpenCode plugin, hop with the `lily_pad_hop` tool as above; it opens the fresh session for the user, so no tmux is needed.
+
+Without the plugin, run `hop.sh` inside tmux with OpenCode's fresh-chat command, `/new`:
+
+```bash
+LILY_PAD_CLEAR=/new sh "<this skill's folder>/hop.sh" <<'LILY_PAD'
+<the prompt>
+LILY_PAD
+```
 
 If your harness clears the chat with a command other than `/clear`, set `LILY_PAD_CLEAR` to it when running the script.

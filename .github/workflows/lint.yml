@@ -15,3 +15,41 @@ jobs:
       - uses: actions/checkout@v4
       - run: shellcheck skills/lily-pad/*.sh
       - run: go run mvdan.cc/sh/v3/cmd/shfmt@v3.15.0 -d .
+
+  opencode-plugin:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/opencode
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+
+  claude-code-plugin:
+    runs-on: ubuntu-latest
+    env:
+      CLAUDE_CODE_VERSION: 2.1.346
+      # anthropics/claude-code commit that holds the mod API types
+      CLAUDE_CODE_TYPES_REF: 2c55fe5e315d38e9e8c85c6858621949471dbddf
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g "@anthropic-ai/claude-code@$CLAUDE_CODE_VERSION" typescript@5.9.3
+      - run: curl -fsSL -o .github/claude-code.d.ts "https://raw.githubusercontent.com/anthropics/claude-code/$CLAUDE_CODE_TYPES_REF/mods/types/claude-code.d.ts"
+      - run: tsc -p .github/tsconfig.hooks.json
+      - run: claude plugin validate .
+      - run: claude plugin test .
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pipx run ruff==0.15.15 check hooks tests
+      - run: pipx run ruff==0.15.15 format --check hooks tests
+      - run: python3 -m unittest discover -s tests

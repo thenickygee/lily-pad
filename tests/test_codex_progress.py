@@ -15,7 +15,9 @@ class CodexProgressTests(unittest.TestCase):
         self.assertEqual(codex_progress.parse_phases(plan), [True, False])
 
     def test_formats_frogs_and_lotuses(self):
-        self.assertEqual(codex_progress.progress_text([True, False, True]), "🐸 🪷 🐸 2/3")
+        self.assertEqual(
+            codex_progress.progress_text([True, False, True]), "🐸 🪷 🐸 2/3"
+        )
 
 
 if __name__ == "__main__":
