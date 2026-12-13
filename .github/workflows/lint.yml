@@ -53,3 +53,33 @@ jobs:
       - run: pipx run ruff==0.15.15 check hooks tests
       - run: pipx run ruff==0.15.15 format --check hooks tests
       - run: python3 -m unittest discover -s tests
+
+  release:
+    needs: [shell, opencode-plugin, claude-code-plugin, python]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Release the version in plugin.json
+        run: |
+          version=$(jq -r .version plugin.json)
+          for file in .claude-plugin/plugin.json .codex-plugin/plugin.json plugins/opencode/package.json; do
+            if [ "$(jq -r .version "$file")" != "$version" ]; then
+              echo "::error file=$file::version differs from plugin.json ($version)"
+              exit 1
+            fi
+          done
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released"
+            exit 0
+          fi
+          previous=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          git log --pretty='- %s (%h)' ${previous:+"$previous..HEAD"} >"$RUNNER_TEMP/notes.md"
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --notes-file "$RUNNER_TEMP/notes.md"
