@@ -159,12 +159,14 @@ Phases chain without review, so check the diff as you go.
 CI checks the shell scripts with [ShellCheck](https://www.shellcheck.net/) and [shfmt](https://github.com/mvdan/sh), and type-checks the OpenCode plugin. You don't need either installed to contribute, but you can run the same checks before you push:
 
 ```sh
-shellcheck skills/lily-pad/*.sh
+shellcheck skills/lily-pad/*.sh scripts/bump
 shfmt -d .
 (cd plugins/opencode && npm install && npm run typecheck)
 ```
 
 `shfmt -w .` applies the formatting.
+
+To release, run `scripts/bump <version>`, commit, and push to `main`. CI creates the GitHub release once its checks pass.
 
 ## License
 

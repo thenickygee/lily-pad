@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck skills/lily-pad/*.sh
+      - run: shellcheck skills/lily-pad/*.sh scripts/bump
       - run: go run mvdan.cc/sh/v3/cmd/shfmt@v3.15.0 -d .
 
   opencode-plugin:

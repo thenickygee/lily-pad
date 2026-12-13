@@ -1,0 +1,35 @@
+#!/bin/sh
+# Usage: scripts/bump <version>
+# Sets the version in every manifest. CI releases it once pushed to main.
+set -eu
+
+version=${1-}
+if [ $# -ne 1 ] || ! printf '%s\n' "$version" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+'; then
+  echo "usage: scripts/bump <major.minor.patch>" >&2
+  exit 2
+fi
+
+cd "$(dirname "$0")/.."
+
+# Replaces the first $2 version fields of $1; later ones belong to dependencies.
+set_version() {
+  awk -v version="$version" -v left="$2" '
+    left && /"version": *"/ {
+      sub(/"version": *"[^"]*"/, "\"version\": \"" version "\"")
+      left--
+    }
+    { print }
+    END { exit left > 0 }
+  ' "$1" >"$1.tmp" || {
+    rm -f "$1.tmp"
+    echo "bump: no version field in $1" >&2
+    exit 1
+  }
+  mv "$1.tmp" "$1"
+}
+
+set_version plugin.json 1
+set_version .claude-plugin/plugin.json 1
+set_version .codex-plugin/plugin.json 1
+set_version plugins/opencode/package.json 1
+set_version plugins/opencode/package-lock.json 2
