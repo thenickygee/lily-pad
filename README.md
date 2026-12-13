@@ -64,7 +64,15 @@ The Codex plugin includes the skill and a hook-based progress indicator. Because
 
 After installing or updating the plugin, open `/hooks` in Codex and review and trust the lily-pad hook. The progress indicator remains inactive until the hook is trusted.
 
-To have lily-pad clear the chat and carry on in the same view, start Codex inside tmux (see [Interactive mode](#interactive-mode)). Codex asks you to let `hop.sh` run outside its sandbox, which it needs to reach tmux. Without tmux, lily-pad starts the next phase as a separate Codex task if your Codex has the tool for that, which leaves your screen on the old chat. [Headless mode](#headless-mode) needs neither.
+To have lily-pad clear the chat and carry on in the same view, start Codex inside tmux (see [Interactive mode](#interactive-mode)). `hop.sh` has to run outside Codex's sandbox to reach tmux, so expect Codex to ask you to approve each hop. To chain phases without being asked, start Codex in YOLO mode:
+
+```sh
+codex --yolo
+```
+
+YOLO mode turns off the sandbox and every approval prompt, for all commands and not only `hop.sh`. Use it only where you're happy for Codex to run anything. [Headless mode](#headless-mode) can chain phases with the sandbox on.
+
+Without tmux, lily-pad starts the next phase as a separate Codex task if your Codex has the tool for that, which leaves your screen on the old chat. [Headless mode](#headless-mode) needs neither tmux nor that tool.
 
 ### OpenCode
 
