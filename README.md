@@ -28,7 +28,9 @@ To update the plugin, run this and then restart Claude Code:
 claude plugin marketplace update lily-pad && claude plugin update lily-pad@lily-pad
 ```
 
-Any harness that reads `SKILL.md` skills: copy `skills/lily-pad/` into its skills folder, such as `~/.claude/skills/` or `~/.agents/skills/` (Codex).
+Codex plugin packaging is included in this repository. Install the repository as a local plugin, or use the `.codex-plugin/plugin.json` manifest when registering it with a hosted/self-hosted agent environment. The packaged skill is discovered from `./skills/`.
+
+Any harness that reads `SKILL.md` skills can also use the skill directly: copy `skills/lily-pad/` into its skills folder, such as `~/.claude/skills/` or `~/.agents/skills/` (Codex).
 
 ## Progress row
 
